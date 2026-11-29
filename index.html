@@ -1,363 +1,840 @@
 <!DOCTYPE html>
 <html lang="km">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-  <title>សៀវភៅកត់ត្រាឆ្លាតវៃ</title>
-  <!-- Bootstrap 5 CSS + Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>តាមដានការសន្សំប្រាក់</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Kantumruy Pro for crisp Khmer typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Kantumruy Pro"', 'sans-serif'],
+          },
+          colors: {
+            grayBg: '#202225',
+            grayCard: '#2b2e33',
+            grayDeep: '#18191c',
+            grayBorder: '#3a3e45',
+            goldLight: '#F9E076',
+            goldMain: '#D4AF37',
+            goldDeep: '#AA7C11',
+          },
+          boxShadow: {
+            'gold-glow': '0 0 18px -4px rgba(212, 175, 55, 0.35)',
+            'gold-card': '0 6px 16px -6px rgba(212, 175, 55, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    @font-face { font-family: 'Khmer OS Moul Light'; src: local('Khmer OS Moul Light'), local('KhmerOSMoulLight'); font-weight: normal; font-style: normal; }
-    @font-face { font-family: 'Khmer OS Battambang'; src: local('Khmer OS Battambang'), local('KhmerOSBattambang'); font-weight: normal; font-style: normal; }
-    :root {
-      --bg-body: #e2d9ce; --bg-app: #faf6ef; --bg-topbar: rgba(255, 251, 240, 0.96); --border-color: #e5d8c4;
-      --bg-search: #f3ede2; --search-input-bg: #ffffff; --search-border: #e0d0ba; --text-primary: #3e2b1a;
-      --text-secondary: #7b644a; --card-bg: #fffdf7; --card-border: #f0e5d4; --card-text: #3f3325;
-      --preview-bg: rgba(151, 113, 79, 0.1); --footer-color: #b69a78; --icon-color: #4f3a28;
-      --icon-btn-bg: #efe3d2; --icon-btn-active: #e2d2be; --shadow-sm: rgba(0, 0, 0, 0.04);
-      --popup-bg: #faf6ef; --input-border: #e0d0ba; --btn-save: #8b694c; --btn-cancel: #e7ddce;
-      --modal-overlay: rgba(0, 0, 0, 0.5); --modal-bg: #fffef7; --modal-text: #3e2b1a;
-      --header-font: 'Khmer OS Moul Light', 'Inter', system-ui, sans-serif;
-      --body-font: 'Khmer OS Battambang', 'Inter', system-ui, sans-serif;
-      --bottom-bar-bg: rgba(255, 251, 240, 0.96);
-      --telegram-badge: #26A5E4;
+    /* Animated Multi-Layer Blue Gradient Slideshow Background */
+    body {
+      background-color: #091e3a;
+      color: #f8fafc;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Kantumruy Pro', sans-serif;
+      position: relative;
+      overflow-x: hidden;
     }
-    body.dark {
-      --bg-body: #1a1a1a; --bg-app: #1e1e1e; --bg-topbar: #2c2c2c; --border-color: #3a3a3a;
-      --bg-search: #252525; --search-input-bg: #333333; --search-border: #444444; --text-primary: #e0e0e0;
-      --text-secondary: #aaaaaa; --card-bg: #2a2a2a; --card-border: #3d3d3d; --card-text: #dddddd;
-      --preview-bg: rgba(200, 180, 140, 0.15); --footer-color: #888888; --icon-color: #cccccc;
-      --icon-btn-bg: #3d3d3d; --icon-btn-active: #4a4a4a; --shadow-sm: rgba(0, 0, 0, 0.2);
-      --popup-bg: #2a2a2a; --input-border: #555555; --btn-save: #a07858; --btn-cancel: #4a4a4a;
-      --modal-overlay: rgba(0, 0, 0, 0.7); --modal-bg: #2a2a2a; --modal-text: #e0e0e0; --bottom-bar-bg: #2c2c2c;
+
+    /* Fixed Crossfading Blue Gradient Slideshow Container */
+    .blue-slideshow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: linear-gradient(135deg, #091e3a 0%, #0f2b5b 50%, #1a4b8c 100%);
     }
-    body { background: var(--bg-body); font-family: var(--body-font); height: 100vh; width: 100vw; overflow: hidden; position: fixed; transition: background 0.3s ease; }
-    .app-container { height: 100%; width: 100%; background: var(--bg-app); display: flex; flex-direction: column; overflow: hidden; }
-    .top-bar { background: var(--bg-topbar); backdrop-filter: blur(12px); padding: 0.5rem 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
-    .logo-area { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-    .short-title { font-size: 0.85rem; font-weight: 800; font-family: var(--header-font); background: linear-gradient(135deg, #c9ad85, #e0c8a8); background-clip: text; -webkit-background-clip: text; color: transparent; padding: 0.2rem 0.6rem; border-radius: 40px; white-space: nowrap; }
-    .telegram-badge { background: var(--telegram-badge); color: white; font-size: 0.6rem; padding: 0.15rem 0.5rem; border-radius: 30px; display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; }
-    .search-box { flex: 1; min-width: 140px; position: relative; }
-    .search-box input { width: 100%; padding: 0.5rem 0.8rem 0.5rem 2rem; border-radius: 2rem; border: 1px solid var(--search-border); background: var(--search-input-bg); color: var(--text-primary); font-size: 0.75rem; font-family: var(--body-font); }
-    .search-box .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.8rem; color: var(--text-secondary); }
-    .action-icons { display: flex; gap: 0.4rem; align-items: center; }
-    .icon-btn { background: var(--icon-btn-bg); border: none; width: 36px; height: 36px; border-radius: 40px; display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; color: var(--icon-color); transition: all 0.2s; }
-    .icon-btn:active { transform: scale(0.95); }
-    .stats-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.2rem 1rem; background: var(--bg-search); font-size: 0.6rem; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
-    .notes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; padding: 0.8rem; overflow-y: auto; flex: 1; align-content: start; }
-    .note-card { border-radius: 1.2rem; padding: 0.7rem 0.6rem 0.6rem; box-shadow: 0 2px 8px var(--shadow-sm); border: 1px solid var(--card-border); transition: all 0.2s ease; cursor: pointer; }
-    .note-card:active { transform: scale(0.98); }
-    .card-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
-    .left-title { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; }
-    .pin-mini { background: none; border: none; font-size: 0.8rem; width: 24px; height: 24px; border-radius: 30px; cursor: pointer; color: var(--footer-color); }
-    .pin-mini.active-pin { color: #f0a500; }
-    .title-text { font-weight: 700; font-size: 0.7rem; background: var(--preview-bg); padding: 0.15rem 0.45rem; border-radius: 30px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px; }
-    .card-actions { display: flex; gap: 3px; }
-    .icon-small { background: rgba(0,0,0,0.08); border: none; width: 26px; height: 26px; border-radius: 30px; font-size: 0.65rem; cursor: pointer; color: var(--icon-color); }
-    .note-body-preview { font-size: 0.62rem; line-height: 1.35; color: var(--card-text); margin: 0.3rem 0 0.2rem; white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .note-img-preview { margin-top: 5px; max-height: 60px; border-radius: 12px; overflow: hidden; display: flex; justify-content: center; }
-    .note-img-preview img { width: 100%; height: auto; max-height: 60px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(0,0,0,0.1); }
-    .card-footer { margin-top: 0.3rem; font-size: 0.45rem; color: var(--footer-color); display: flex; justify-content: space-between; border-top: 0.5px solid var(--card-border); padding-top: 0.3rem; }
-    .empty-msg { grid-column: span 2; text-align: center; padding: 2rem; font-size: 0.75rem; color: var(--text-secondary); }
-    .color-sticker-section { margin: 0.4rem 0; }
-    .color-label { font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 0.2rem; }
-    .color-palette { display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 0.2rem 0; }
-    .color-option { width: 36px; height: 36px; border-radius: 30px; cursor: pointer; border: 2px solid transparent; transition: transform 0.1s; }
-    .color-option.selected { border: 2px solid white; box-shadow: 0 0 0 2px var(--btn-save); transform: scale(1.05); }
-    .image-upload-area { background: var(--icon-btn-bg); border-radius: 1rem; padding: 0.5rem; margin: 0.5rem 0; display: flex; flex-direction: column; gap: 0.4rem; }
-    .upload-btn { background: var(--btn-save); border: none; padding: 0.4rem 0.8rem; border-radius: 2rem; color: white; font-size: 0.7rem; display: inline-flex; align-items: center; gap: 6px; width: fit-content; cursor: pointer; }
-    .current-image-preview { max-width: 100%; max-height: 150px; border-radius: 16px; margin-top: 5px; border: 1px solid var(--border-color); background: #fff; }
-    .remove-img-btn { background: none; border: none; color: #dc2626; font-size: 0.7rem; cursor: pointer; margin-left: 8px; }
-    .loading-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(3px); z-index: 6000; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; }
-    .loading-spinner { width: 60px; height: 60px; border: 4px solid rgba(5,4,4,0.3); border-top: 4px solid var(--btn-save); border-radius: 50%; animation: spin 0.8s linear infinite; }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    .loading-text { color: white; font-size: 0.9rem; font-weight: 500; background: rgba(0,0,0,0.6); padding: 0.3rem 1rem; border-radius: 2rem; }
-    .fullscreen-popup, .full-reader { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--popup-bg); z-index: 3000; }
-    .popup-card, .reader-full { background: var(--popup-bg); width: 100%; height: 100%; display: flex; flex-direction: column; padding: 1.2rem; overflow-y: auto; }
-    .popup-header, .reader-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border-color); }
-    .popup-header h2, .reader-header h2 { font-size: 1.3rem; color: var(--text-primary); font-family: var(--header-font); }
-    .close-popup-x, .close-reader-x { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text-secondary); width: 40px; height: 40px; }
-    .popup-card input, .popup-card textarea { width: 100%; padding: 0.8rem; margin: 0.5rem 0; border-radius: 1rem; border: 1.5px solid var(--input-border); font-size: 0.9rem; background: var(--search-input-bg); color: var(--text-primary); font-family: var(--body-font); }
-    .popup-card textarea { flex: 1; resize: none; min-height: 140px; }
-    .popup-actions { display: flex; justify-content: flex-end; gap: 0.8rem; margin-top: 0.8rem; }
-    .popup-actions button { padding: 0.6rem 1.4rem; border-radius: 2rem; border: none; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
-    .btn-popup-save { background: var(--btn-save); color: white; }
-    .btn-popup-cancel { background: var(--btn-cancel); color: var(--text-primary); }
-    .reader-full-content { font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; color: var(--card-text); margin: 0.8rem 0; flex: 1; }
-    .reader-image-area { margin: 10px 0; text-align: center; }
-    .reader-image-area img { max-width: 100%; max-height: 300px; border-radius: 24px; border: 1px solid var(--border-color); }
-    .reader-full-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--border-color); }
-    .custom-confirm { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--modal-overlay); backdrop-filter: blur(4px); z-index: 4000; align-items: center; justify-content: center; }
-    .confirm-dialog { background: var(--modal-bg); border-radius: 1.5rem; padding: 1.5rem; width: 80%; max-width: 300px; text-align: center; }
-    .confirm-dialog p { margin-bottom: 1.2rem; font-size: 0.9rem; color: var(--modal-text); }
-    .confirm-buttons { display: flex; gap: 0.8rem; justify-content: center; }
-    .confirm-buttons button { padding: 0.5rem 1.2rem; border-radius: 2rem; border: none; font-weight: 600; cursor: pointer; }
-    .confirm-yes { background: var(--btn-save); color: white; }
-    .confirm-no { background: var(--btn-cancel); color: var(--text-primary); }
-    .toast-custom { position: fixed; bottom: 80px; left: 20px; right: 20px; background: var(--btn-save); color: white; text-align: center; padding: 10px; border-radius: 30px; font-size: 0.75rem; z-index: 5000; animation: fadeInUp 0.3s ease; }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .bg-slide {
+      position: absolute;
+      inset: -10%;
+      opacity: 0;
+      transition: opacity 2.5s ease-in-out;
+      animation: blueSlideShow 24s infinite ease-in-out;
+      will-change: opacity, transform;
+    }
+
+    /* Slide 1: Deep Royal Sapphire to Vibrant Azure */
+    .bg-slide-1 {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 82% 85%, rgba(253, 230, 138, 0.12) 0%, transparent 45%),
+        linear-gradient(135deg, #091e3a 0%, #0f2b5b 48%, #1a4b8c 100%);
+      animation-delay: 0s;
+    }
+
+    /* Slide 2: Midnight Ocean to Teal-Tinted Twilight */
+    .bg-slide-2 {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(45, 212, 191, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.25) 0%, transparent 48%),
+        linear-gradient(145deg, #0b2447 0%, #133b6e 50%, #0f4c81 100%);
+      animation-delay: 6s;
+    }
+
+    /* Slide 3: Cosmic Indigo-Blue to Luminous Cobalt */
+    .bg-slide-3 {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(96, 165, 250, 0.26) 0%, transparent 52%),
+        radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.14) 0%, transparent 44%),
+        linear-gradient(130deg, #0d254c 0%, #19376d 52%, #1d5b9e 100%);
+      animation-delay: 12s;
+    }
+
+    /* Slide 4: Deep Marine Blue to Cerulean Mist */
+    .bg-slide-4 {
+      background:
+        radial-gradient(circle at 15% 30%, rgba(14, 165, 233, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 75% 20%, rgba(253, 230, 138, 0.11) 0%, transparent 42%),
+        linear-gradient(150deg, #071930 0%, #10316b 50%, #1b4f91 100%);
+      animation-delay: 18s;
+    }
+
+    @keyframes blueSlideShow {
+      0% {
+        opacity: 0;
+        transform: scale(1) translate(0%, 0%);
+      }
+      10% {
+        opacity: 1;
+      }
+      30% {
+        opacity: 1;
+        transform: scale(1.04) translate(-1.5%, 1%);
+      }
+      42% {
+        opacity: 0;
+        transform: scale(1.06) translate(-2%, 1.5%);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1) translate(0%, 0%);
+      }
+    }
+
+    /* Ambient Floating Light Orbs for Depth */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(48px);
+      pointer-events: none;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(18px, -22px) scale(1.12); }
+    }
+
+    /* Harmonious Deep Blue & Gold Frosted Glass Cards */
+    .luxury-card {
+      background:
+        linear-gradient(160deg, rgba(16, 42, 84, 0.64), rgba(10, 26, 56, 0.78)) padding-box,
+        linear-gradient(145deg, rgba(253, 230, 138, 0.34), rgba(125, 185, 255, 0.22) 48%, rgba(212, 175, 55, 0.28)) border-box;
+      border: 1px solid transparent;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .luxury-subcard {
+      background: linear-gradient(165deg, rgba(8, 22, 48, 0.65), rgba(6, 17, 38, 0.8));
+      border: 1px solid rgba(147, 197, 253, 0.16);
+    }
+
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #fef08a 0%, #eab308 48%, #b45309 100%);
+    }
+
+    .gold-bar-fill {
+      background: linear-gradient(90deg, #b45309 0%, #eab308 42%, #fef08a 76%, #d4af37 100%);
+      background-size: 200% 100%;
+      animation: shimmerFlow 3.2s ease-in-out infinite;
+    }
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes shimmerFlow {
+      0% { background-position: 100% 0%; }
+      50% { background-position: 0% 0%; }
+      100% { background-position: 100% 0%; }
+    }
+
+    /* Compact Month Button Shine & Tap Feedback */
+    .month-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.25s ease,
+                  border-color 0.25s ease,
+                  background 0.25s ease;
+    }
+
+    .month-card-inactive {
+      background:
+        linear-gradient(160deg, rgba(17, 45, 90, 0.62), rgba(10, 27, 58, 0.78)) padding-box,
+        linear-gradient(145deg, rgba(147, 197, 253, 0.24), rgba(125, 185, 255, 0.08)) border-box;
+      border: 1px solid transparent;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .month-card-inactive:hover {
+      background:
+        linear-gradient(160deg, rgba(24, 62, 120, 0.72), rgba(13, 35, 74, 0.85)) padding-box,
+        linear-gradient(145deg, rgba(253, 230, 138, 0.52), rgba(125, 185, 255, 0.25)) border-box;
+    }
+
+    .month-card:active {
+      transform: scale(0.94);
+    }
+
+    .month-card.completed::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.5) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: cardSweep 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes cardSweep {
+      0% { left: -60%; }
+      100% { left: 130%; }
+    }
+
+    /* Donut SVG smooth transition */
+    .donut-segment {
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
   </style>
 </head>
-<body>
-<div class="app-container">
-  <div class="top-bar">
-    <div class="logo-area" id="logoArea">
-      <span class="short-title">កំណត់ចំណាំ</span>
-    </div>
-    <div class="search-box"><span class="search-icon">🔍</span><input type="text" id="searchInput" placeholder="ស្វែងរកតាមចំណងជើង..."></div>
-    <div class="action-icons"><button class="icon-btn" id="themeToggleBtn"><i class="bi bi-moon-stars"></i></button><button class="icon-btn" id="newNoteFullscreenBtn"><i class="bi bi-plus-lg"></i></button></div>
+<body class="antialiased selection:bg-goldMain selection:text-[#091e3a]">
+
+  <!-- Multi-Slide Animated Blue Gradient Background Slideshow -->
+  <div class="blue-slideshow-bg" aria-hidden="true">
+    <div class="bg-slide bg-slide-1"></div>
+    <div class="bg-slide bg-slide-2"></div>
+    <div class="bg-slide bg-slide-3"></div>
+    <div class="bg-slide bg-slide-4"></div>
+    <!-- Subtle Ambient Glow Orbs -->
+    <div class="ambient-orb w-56 h-56 bg-sky-400/20 -top-12 -left-10"></div>
+    <div class="ambient-orb w-64 h-64 bg-blue-500/20 bottom-10 -right-12" style="animation-delay: -5s;"></div>
   </div>
-  <div class="stats-row"><span class="note-count" id="statsCount">📌 កំណត់ហេតុ</span><span><i class="bi bi-telegram"></i> រក្សាទុកទិន្នន័យ</span></div>
-  <div class="notes-grid" id="notesGrid"></div>
-</div>
-<div id="loadingOverlay" class="loading-overlay"><div class="loading-spinner"></div><div class="loading-text" id="loadingText">កំពុងដំណើរការ...</div></div>
-<div id="fullscreenPopup" class="fullscreen-popup"><div class="popup-card"><div class="popup-header"><h2 id="popupTitle">✨ កំណត់ហេតុថ្មី</h2><button class="close-popup-x" id="popupCloseX">✕</button></div><input type="text" id="popupTitleInput" placeholder="ចំណងជើង"><textarea id="popupBodyInput" rows="4" placeholder="សរសេរកំណត់ហេតុ..."></textarea><div class="image-upload-area"><button class="upload-btn" id="uploadImageBtn"><i class="bi bi-image"></i> បន្ថែមរូបភាព</button><input type="file" id="imageFileInput" accept="image/jpeg,image/png,image/gif,image/webp" style="display:none"><div id="imagePreviewContainer"></div></div><div class="color-sticker-section"><div class="color-label">🎨 ពណ៌ផ្ទៃខាងក្រោយ</div><div class="color-palette" id="colorPalette"></div></div><div class="popup-actions"><button class="btn-popup-cancel" id="popupCancelBtn">បោះបង់</button><button class="btn-popup-save" id="popupSaveBtn">រក្សាទុក</button></div></div></div>
-<div id="fullReader" class="full-reader"><div class="reader-full"><div class="reader-header"><h2 id="readerTitle"></h2><button class="close-reader-x" id="closeReaderX">✕</button></div><div id="readerImageArea" class="reader-image-area"></div><div id="readerContent" class="reader-full-content"></div><div class="reader-full-footer"><span id="readerDate"></span><button class="btn btn-sm btn-danger" id="deleteFromReaderBtn"><i class="bi bi-trash3"></i></button></div></div></div>
-<div id="customConfirm" class="custom-confirm"><div class="confirm-dialog"><p id="confirmMessage">លុបកំណត់ហេតុនេះ?</p><div class="confirm-buttons"><button class="confirm-yes" id="confirmYesBtn">បាទ</button><button class="confirm-no" id="confirmNoBtn">ទេ</button></div></div></div>
 
-<script>
-  // Telegram Bot Configuration
-  const BOT_TOKEN = '8930473093:AAFcb_mDHowfLzR9Eo0oqmGTks3kyXflBqU';
-  const BOT_USERNAME = '@khemoun1_bot';
-  let TELEGRAM_CHAT_ID = null;
-  
-  const STORAGE_KEY = 'queasy_notes_telegram_v6';
-  const THEME_KEY = 'queasy_theme_khmer';
-  const STICKER_COLORS = ['#FFE8D6', '#FFD6E0', '#C9E4DE', '#C2E0F0', '#FCE1B3', '#E0D3FF', '#FBC8B5', '#C4E6F1', '#F9E6B3', '#D4F1F9', '#FFDDCC', '#E2F0CB', '#FFC8A2', '#D9E5FF', '#FADADD', '#BDE0FE'];
-  const DARK_STICKER_COLORS = ['#3d3d3d', '#4a3a3a', '#2d4a4a', '#2d3a5a', '#5a4a2a', '#4a3a6a', '#5a3a3a', '#3a5a5a', '#5a4a3a', '#3a5a4a', '#5a3a4a', '#4a5a3a', '#6a4a3a', '#3a4a6a', '#5a3a5a', '#3a5a6a'];
+  <!-- Mobile-First Centered Compact Container (max-w-[420px]) -->
+  <div class="max-w-[420px] mx-auto px-3.5 py-4 sm:py-6 relative z-10">
 
-  let notes = [];
-  let selectedStickerColor = STICKER_COLORS[0];
-  let currentSearchQuery = '';
-  let currentImageDataUrl = null;
-  let editingId = null;
+    <!-- Compact Header Section -->
+    <header class="pb-3.5 border-b border-sky-200/15">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-400/20 via-amber-300/15 to-blue-500/20 border border-amber-300/40 text-amber-200 text-[10px] font-medium backdrop-blur-md">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+          <span>ផែនការសន្សំ ២១ ខែ</span>
+        </div>
 
-  function showLoading(msg) { const o=document.getElementById('loadingOverlay'); document.getElementById('loadingText').textContent=msg; o.style.display='flex'; }
-  function hideLoading() { document.getElementById('loadingOverlay').style.display='none'; }
-  function showToast(msg, isErr=false) { const t=document.createElement('div'); t.className='toast-custom'; t.style.background=isErr?'#dc2626':'var(--btn-save)'; t.innerHTML=`<i class="bi ${isErr?'bi-exclamation-triangle':'bi-check-circle'}"></i> ${msg}`; document.body.appendChild(t); setTimeout(()=>t.remove(),3000); }
-  function genId() { return Date.now()+'-'+Math.random().toString(36).substring(2,10); }
-  function escapeHtml(s) { if(!s) return ''; return s.replace(/[&<>]/g, c=>c==='&'?'&amp;':c==='<'?'&lt;':'&gt;'); }
-  function escapeMarkdown(text) { if(!text) return ''; return text.replace(/[_*[\]()~`>#+\-=|{}.!]/g, '\\$&'); }
+        <button
+          id="openResetModalBtn"
+          type="button"
+          title="កំណត់ឡើងវិញ"
+          class="px-2.5 py-1 rounded-lg luxury-card text-sky-100 hover:text-red-300 hover:border-red-400/50 active:scale-95 transition-all text-[11px] font-medium cursor-pointer"
+        >
+          កំណត់ឡើងវិញ
+        </button>
+      </div>
 
-  function compressImage(dataUrl, maxWidth=800, quality=0.7) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        let width = img.width, height = img.height;
-        if(width > maxWidth) { height = (height * maxWidth) / width; width = maxWidth; }
-        canvas.width = width; canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL('image/jpeg', quality));
-      };
-      img.src = dataUrl;
-    });
-  }
+    </header>
 
-  // Telegram Functions
-  async function getTelegramChatId() {
-    try {
-      const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates`);
-      const data = await res.json();
-      if (data.ok && data.result && data.result.length > 0) {
-        const lastMsg = data.result[data.result.length - 1];
-        if (lastMsg.message && lastMsg.message.chat) {
-          TELEGRAM_CHAT_ID = lastMsg.message.chat.id;
-          localStorage.setItem('telegram_chat_id', TELEGRAM_CHAT_ID);
-          showToast(' រក្សាទុក រួចរាល់! ឥឡូវអាចរក្សាទុកកំណត់ហេតុបាន');
-          return true;
-        }
-      }
-      const savedId = localStorage.getItem('telegram_chat_id');
-      if (savedId) {
-        TELEGRAM_CHAT_ID = parseInt(savedId);
-        return true;
-      }
-      return false;
-    } catch(e) {
-      console.warn('Telegram connection error:', e);
-      return false;
-    }
-  }
+    <!-- Compact Visual Dashboard (Gold Progress Bar + Month Donut Chart) -->
+    <section class="mt-3.5 space-y-3">
 
-  async function sendToTelegram(title, content, imageDataUrl, action, dateStr) {
-    if (!TELEGRAM_CHAT_ID) {
-      const got = await getTelegramChatId();
-      if (!got) {
-        showToast('⚠️ សូមផ្ញើសារ @khemoun1_bot ជាមុនសិន! (ផ្ញើ /start)', true);
-        return false;
-      }
-    }
-    
-    const actionText = action === 'new' ? '📝 កំណត់ហេតុថ្មី' : '✏️ កែសម្រួលកំណត់ហេតុ';
-    const caption = `${actionText}\n\n📌 ${escapeMarkdown(title.substring(0, 200))}\n\n📄 ${escapeMarkdown(content.substring(0, 600))}\n\n📅 ${dateStr}\n\n#NoteBot`;
-    
-    try {
-      if (imageDataUrl) {
-        // Send as photo
-        const blob = await (await fetch(imageDataUrl)).blob();
-        const formData = new FormData();
-        formData.append('chat_id', TELEGRAM_CHAT_ID);
-        formData.append('photo', blob, 'note_image.jpg');
-        formData.append('caption', caption.substring(0, 1024));
+      <!-- Card 1: Gold Progress Bar & Financial Summary -->
+      <div class="luxury-card rounded-2xl p-3.5 shadow-[0_12px_32px_-8px_rgba(4,14,34,0.65)] relative overflow-hidden">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-medium text-sky-100/90">ប្រាក់សន្សំបានសរុប</span>
+          <span id="statusBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-950/70 text-sky-100 border border-sky-300/20">
+            ចាប់ផ្តើមសន្សំ
+          </span>
+        </div>
+
+        <!-- Monetary Amount Display -->
+        <div class="flex items-baseline justify-between mt-1">
+          <div class="flex items-baseline gap-1.5">
+            <span id="savedAmountDisplay" class="text-2xl font-bold tracking-tight gold-text-gradient drop-shadow-xs">
+              $0
+            </span>
+            <span class="text-xs text-sky-200/75 font-medium">
+              / $10,500
+            </span>
+          </div>
+          <span class="text-[11px] text-amber-200 font-medium">
+            គោលដៅសរុប៖ $10,500
+          </span>
+        </div>
+
+        <!-- Gold Linear Progress Bar -->
+        <div class="mt-3">
+          <div class="flex justify-between items-center text-[11px] mb-1">
+            <span class="text-sky-200/80">វឌ្ឍនភាពគោលដៅ</span>
+            <span id="percentageDisplay" class="text-amber-300 font-bold">0%</span>
+          </div>
+
+          <div class="w-full h-3 bg-[#061329]/85 rounded-full p-0.5 border border-sky-300/20 overflow-hidden shadow-inner">
+            <div
+              id="goldProgressBar"
+              class="h-full rounded-full gold-bar-fill transition-all duration-500 ease-out shadow-[0_0_14px_rgba(253,230,138,0.55)]"
+              style="width: 0%;"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Compact 3-Column Mini Stats -->
+        <div class="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-sky-200/15">
+          <div class="luxury-subcard rounded-xl p-2 text-center">
+            <p class="text-[10px] text-sky-200/75">សន្សំប្រចាំខែ</p>
+            <p class="text-xs font-bold text-white mt-0.5">$500</p>
+          </div>
+          <div class="luxury-subcard rounded-xl p-2 text-center">
+            <p class="text-[10px] text-sky-200/75">នៅសល់</p>
+            <p id="remainingAmountDisplay" class="text-xs font-bold text-sky-50 mt-0.5">$10,500</p>
+          </div>
+          <div class="luxury-subcard rounded-xl p-2 text-center">
+            <p class="text-[10px] text-sky-200/75">នៅសល់ (ខែ)</p>
+            <p id="monthsLeftDisplay" class="text-xs font-bold text-amber-300 mt-0.5">២១ ខែ</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Compact Month Donut / Pie Chart Tracker -->
+      <div class="luxury-card rounded-2xl p-3.5 shadow-[0_12px_32px_-8px_rgba(4,14,34,0.65)] flex items-center justify-between gap-3">
+        <!-- Left: Small SVG Donut Chart -->
+        <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+          <svg class="w-full h-full drop-shadow-[0_0_14px_rgba(234,179,8,0.28)]" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="goldPieGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="50%" stop-color="#eab308" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+
+            <!-- Background Ring -->
+            <circle
+              cx="60"
+              cy="60"
+              r="46"
+              fill="none"
+              stroke="rgba(6, 19, 41, 0.85)"
+              stroke-width="13"
+            />
+
+            <!-- Active Gold Ring (r = 46 -> C = 2 * PI * 46 ≈ 289.027) -->
+            <circle
+              id="donutProgressCircle"
+              class="donut-segment"
+              cx="60"
+              cy="60"
+              r="46"
+              fill="none"
+              stroke="url(#goldPieGradient)"
+              stroke-width="13"
+              stroke-linecap="round"
+              stroke-dasharray="289.03"
+              stroke-dashoffset="289.03"
+            />
+          </svg>
+
+          <!-- Center Readout -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+            <div class="flex items-baseline gap-0.5">
+              <span id="completedMonthsCount" class="text-lg font-bold text-white">0</span>
+              <span class="text-[11px] font-medium text-sky-200/75">/21</span>
+            </div>
+            <span class="text-[9px] text-amber-300 font-medium leading-tight">ខែរួចរាល់</span>
+          </div>
+        </div>
+
+        <!-- Right: Compact Legend & Breakdown -->
+        <div class="flex-1 space-y-2">
+          <div>
+            <h2 class="text-xs font-bold text-white">ខែដែលបានសន្សំ</h2>
+            <p class="text-[10px] text-sky-200/75">សមាមាត្រខែរួចរាល់ និងនៅសល់</p>
+          </div>
+
+          <div class="space-y-1.5 text-[11px]">
+            <div class="flex items-center justify-between luxury-subcard px-2.5 py-1.5 rounded-lg">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full gold-gradient-bg inline-block shadow-[0_0_8px_rgba(253,230,138,0.6)]"></span>
+                <span class="text-sky-50">រួចរាល់</span>
+              </div>
+              <span id="legendCompleted" class="font-bold text-amber-300">០ ខែ</span>
+            </div>
+
+            <div class="flex items-center justify-between luxury-subcard px-2.5 py-1.5 rounded-lg">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#16366b] border border-sky-300/30 inline-block"></span>
+                <span class="text-sky-200/80">មិនទាន់</span>
+              </div>
+              <span id="legendRemaining" class="font-bold text-sky-100">២១ ខែ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Compact 21-Month Small Tick Buttons Grid -->
+    <section class="mt-4">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div>
         
-        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: 'POST', body: formData });
-        const data = await res.json();
-        if (data.ok) {
-          showToast('📤 បានរក្សាទុក រួចរាល់');
-          return true;
-        } else {
-          console.error('Telegram error:', data);
-          showToast('❌ ផ្ញើរូបភាពមិនជោគជ័យ', true);
-          return false;
+        </div>
+        <div id="celebrationBanner" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg gold-gradient-bg text-[#091e3a] font-bold text-[10px] shadow-gold-glow">
+          <span>🏆 សម្រេច $10,500!</span>
+        </div>
+      </div>
+
+      <!-- Tight 3-Column Mobile Grid of Small Compact Buttons -->
+      <div
+        id="monthsGrid"
+        class="grid grid-cols-3 gap-2"
+        aria-label="បញ្ជីសន្សំប្រាក់ ២១ ខែ"
+      >
+        <!-- 21 Compact Month Buttons dynamically injected via JS -->
+      </div>
+    </section>
+
+    <!-- Compact Footer -->
+    <footer class="mt-5 pt-3 border-t border-sky-200/15 text-center text-[10px] text-sky-200/75">
+      <p>ទិន្នន័យត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិ • ២១ ខែ × $500 = <span class="text-amber-300 font-semibold">$10,500</span></p>
+    </footer>
+
+  </div>
+
+  <!-- Compact Khmer Reset Confirmation Modal -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#040e22]/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resetModalTitle"
+  >
+    <div class="luxury-card rounded-2xl max-w-[340px] w-full p-4 shadow-2xl">
+      <div class="flex items-center gap-2.5 mb-2">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-red-500/25 to-red-900/40 border border-red-400/40 flex items-center justify-center text-red-300 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 id="resetModalTitle" class="text-sm font-bold text-white">កំណត់ការសន្សំឡើងវិញ?</h3>
+      </div>
+
+      <p class="text-xs text-sky-100/90 leading-relaxed">
+        តើអ្នកពិតជាចង់លុបការធីកទាំងអស់ ហើយត្រឡប់សមតុល្យទៅ <span class="text-amber-300 font-semibold">$0</span> វិញមែនទេ?
+      </p>
+
+      <div class="flex items-center justify-end gap-2 mt-4">
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl luxury-subcard text-sky-100 hover:text-white text-xs font-medium transition-colors cursor-pointer"
+        >
+          បោះបង់
+        </button>
+        <button
+          id="confirmResetBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white text-xs font-semibold shadow-md transition-colors cursor-pointer"
+        >
+          បាទ/ចាស កំណត់ឡើងវិញ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact Floating Khmer Toast Notification -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 translate-y-2 transition-all duration-250 w-max max-w-[90vw]"
+  >
+    <div class="luxury-card text-white px-3.5 py-2 rounded-full shadow-[0_6px_20px_-4px_rgba(212,175,55,0.4)] flex items-center gap-2 text-xs font-medium">
+      <span class="w-2 h-2 rounded-full gold-gradient-bg shrink-0"></span>
+      <span id="toastMessage">ខែទី ១ រួចរាល់! +$500</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * កម្មវិធីតាមដានការសន្សំប្រាក់ — ២១ ខែ ($500/ខែ = $10,500)
+     * រចនាបថពណ៌ប្រផេះ និងមាស សម្រាប់ទូរស័ព្ទដៃ
+     */
+    (function () {
+      const TOTAL_MONTHS = 21;
+      const AMOUNT_PER_MONTH = 500;
+      const TOTAL_GOAL = TOTAL_MONTHS * AMOUNT_PER_MONTH; // $10,500
+      const STORAGE_KEY = 'aurum_vault_21m_savings_v1';
+
+      // Telegram Bot Configuration
+      const TELEGRAM_BOT_TOKEN = '8930473093:AAFcb_mDHowfLzR9Eo0oqmGTks3kyXflBqU';
+      const TELEGRAM_RECIPIENTS = ['6444898588', '@CHRUNLEAKHENA123'];
+
+      // Circle geometry for compact SVG Donut (r = 46 -> circumference ≈ 289.027)
+      const DONUT_RADIUS = 46;
+      const DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_RADIUS;
+
+      // Khmer digits helper
+      const KHMER_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+      function toKhmerNum(num) {
+        return String(num).replace(/\d/g, (d) => KHMER_DIGITS[Number(d)]);
+      }
+
+      // State
+      let completedMonths = loadState();
+      let toastTimeout = null;
+
+      // DOM Elements
+      const monthsGrid = document.getElementById('monthsGrid');
+      const savedAmountDisplay = document.getElementById('savedAmountDisplay');
+      const remainingAmountDisplay = document.getElementById('remainingAmountDisplay');
+      const monthsLeftDisplay = document.getElementById('monthsLeftDisplay');
+      const percentageDisplay = document.getElementById('percentageDisplay');
+      const goldProgressBar = document.getElementById('goldProgressBar');
+      const statusBadge = document.getElementById('statusBadge');
+      const celebrationBanner = document.getElementById('celebrationBanner');
+
+      // Donut Chart Elements
+      const donutProgressCircle = document.getElementById('donutProgressCircle');
+      const completedMonthsCount = document.getElementById('completedMonthsCount');
+      const legendCompleted = document.getElementById('legendCompleted');
+      const legendRemaining = document.getElementById('legendRemaining');
+
+      // Buttons & Modal
+      const openResetModalBtn = document.getElementById('openResetModalBtn');
+      const resetModal = document.getElementById('resetModal');
+      const cancelResetBtn = document.getElementById('cancelResetBtn');
+      const confirmResetBtn = document.getElementById('confirmResetBtn');
+      const toastNotification = document.getElementById('toastNotification');
+      const toastMessage = document.getElementById('toastMessage');
+
+      /**
+       * Load saved 21-month state from localStorage safely
+       */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length === TOTAL_MONTHS) {
+              return parsed.map(Boolean);
+            }
+          }
+        } catch (err) {
+          console.warn('Could not load saved progress:', err);
         }
-      } else {
-        // Send as text message
-        const text = `${actionText}\n\n📌 ${title}\n\n📄 ${content}\n\n📅 ${dateStr}\n\n#NoteBot`;
-        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: text.substring(0, 4096) })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          showToast('📤 បានរក្សាទុក រួចរាល់');
-          return true;
-        } else {
-          showToast('❌ ការរក្សាទុកមិនជោគជ័យ', true);
-          return false;
+        return Array(TOTAL_MONTHS).fill(false);
+      }
+
+      /**
+       * Persist 21-month state to localStorage safely
+       */
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMonths));
+        } catch (err) {
+          console.warn('Could not save progress:', err);
         }
       }
-    } catch(e) {
-      console.error('Send error:', e);
-      showToast('❌ បរាជ័យក្នុងការរក្សាទុក', true);
-      return false;
-    }
-  }
 
-  // Data persistence (Browser LocalStorage)
-  function loadData() { 
-    const stored = localStorage.getItem(STORAGE_KEY); 
-    if(stored) { 
-      try { 
-        let p = JSON.parse(stored); 
-        if(Array.isArray(p)) { 
-          notes = p.map(n=>({...n, pinned:n.pinned===true, imageDataUrl:n.imageDataUrl||null})); 
-          return; 
-        } 
-      } catch(e){} 
-    } 
-    notes = [
+      /**
+       * Format currency numbers with commas (e.g., $10,500)
+       */
+      function formatCurrency(amount) {
+        return '$' + amount.toLocaleString('en-US');
+      }
 
+      /**
+       * Show brief floating Khmer toast notification
+       */
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toastNotification.classList.remove('opacity-0', 'translate-y-2');
+        toastNotification.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastNotification.classList.remove('opacity-100', 'translate-y-0');
+          toastNotification.classList.add('opacity-0', 'translate-y-2');
+        }, 2800);
+      }
+
+      /**
+       * Generate rich Khmer congratulatory & blessing messages for each ticked month
+       */
+      function buildTelegramMessage(monthNumber, completedCount) {
+        const khMonth = toKhmerNum(monthNumber);
+        const khCompleted = toKhmerNum(completedCount);
+        const khRemaining = toKhmerNum(TOTAL_MONTHS - completedCount);
+        const savedTotal = formatCurrency(completedCount * AMOUNT_PER_MONTH);
+        const percent = toKhmerNum(Math.round((completedCount / TOTAL_MONTHS) * 100));
+
+        const blessings = [
+          'សូមជូនពរឱ្យមានសុខភាពល្អ សំណាងល្អ ជោគជ័យគ្រប់ភារកិច្ច និងហូរចូលទ្រព្យសម្បត្តិកាន់តែច្រើនឡើងៗ!',
+          'សូមជូនពរឱ្យការងារ និងមុខរបររកស៊ីទទួលទានមានបាន កាក់កប ចម្រុងចម្រើន រុងរឿងជានិរន្តរ៍!',
+          'សូមជូនពរឱ្យជួបប្រទះតែសេចក្តីសុខ សុភមង្គលក្នុងក្រុមគ្រួសារ និងសម្រេចគ្រប់បំណងប្រាថ្នា!',
+          'សូមទេវតាឆ្នាំថ្មី និងវត្ថុស័ក្តិសិទ្ធិទាំងឡាយតាមជួយថែរក្សា ប្រទានពរជ័យ សិរីមង្គល និងលាភសំណាងគ្រប់ពេលវេលា!',
+          'សូមជូនពរឱ្យមានកម្លាំងមាំមួន ប្រាជ្ញាឈ្លាសវៃ និងសម្រេចគោលដៅហិរញ្ញវត្ថុដ៏ធំនេះដោយរលូន!'
         ];
-    saveData();
-  }
-  function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); renderGrid(); }
 
-  function filterSearch() { if(!currentSearchQuery.trim()) return [...notes]; const q=currentSearchQuery.toLowerCase(); return notes.filter(n=>n.title.toLowerCase().includes(q)); }
-  function sortNotes(arr) { return [...arr].sort((a,b)=>{ if(a.pinned && !b.pinned) return -1; if(!a.pinned && b.pinned) return 1; return b.createdAt - a.createdAt; }); }
+        const selectedBlessing = blessings[(monthNumber - 1) % blessings.length];
 
-  function renderGrid() {
-    const filtered=filterSearch(), sorted=sortNotes(filtered), grid=document.getElementById('notesGrid'), counterSpan=document.getElementById('statsCount');
-    if(!sorted.length) { grid.innerHTML=`<div class="empty-msg"><i class="bi bi-journal-bookmark-fill"></i> គ្មានកំណត់ហេតុ · ចុច + ដើម្បីបង្កើត</div>`; counterSpan.innerText=currentSearchQuery?`🔍 0 លទ្ធផល`:`📭 0 កំណត់ហេតុ`; return; }
-    counterSpan.innerText=currentSearchQuery?`🔍 ${sorted.length} លទ្ធផល`:`📚 ${sorted.length} កំណត់ហេតុ · ${sorted.filter(n=>n.pinned).length} ភ្ជាប់`;
-    let html='';
-    sorted.forEach(n=>{
-      const bg=n.stickerColor||STICKER_COLORS[0];
-      const titleShort=escapeHtml(n.title).substring(0,20)||'គ្មានចំណងជើង';
-      const preview=escapeHtml(n.content).substring(0,60)||'...';
-      const pinClass=n.pinned?'active-pin':'';
-      const dateLabel=new Date(n.createdAt).toLocaleDateString('km-KH',{month:'short',day:'numeric'});
-      let imgHtml='';
-      if(n.imageDataUrl) imgHtml=`<div class="note-img-preview"><img src="${n.imageDataUrl}" loading="lazy" alt="img"></div>`;
-      html+=`<div class="note-card" data-note-id="${n.id}" style="background: ${bg};"><div class="card-header-row"><div class="left-title"><button class="pin-mini ${pinClass}" data-id="${n.id}">${n.pinned?'📌':'📍'}</button><span class="title-text">${titleShort}</span></div><div class="card-actions"><button class="icon-small" data-id="${n.id}" data-action="edit"><i class="bi bi-pencil"></i></button><button class="icon-small" data-id="${n.id}" data-action="delete"><i class="bi bi-trash3"></i></button></div></div><div class="note-body-preview">${preview}</div>${imgHtml}<div class="card-footer"><span>📅 ${dateLabel}</span><span><i class="bi bi-telegram"></i> ${n.pinned?'⭐':'auto'}</span></div></div>`;
-    });
-    grid.innerHTML=html;
-    document.querySelectorAll('.pin-mini').forEach(btn=>btn.addEventListener('click',async(e)=>{ e.stopPropagation(); await togglePin(btn.dataset.id); }));
-    document.querySelectorAll('.icon-small[data-action="edit"]').forEach(btn=>btn.addEventListener('click',(e)=>{ e.stopPropagation(); openEditPopup(btn.dataset.id); }));
-    document.querySelectorAll('.icon-small[data-action="delete"]').forEach(btn=>btn.addEventListener('click',(e)=>{ e.stopPropagation(); showConfirm("លុបកំណត់ហេតុនេះ?",()=>deleteNote(btn.dataset.id),null); }));
-    document.querySelectorAll('.note-card').forEach(card=>card.addEventListener('click',(e)=>{ if(e.target.closest('.pin-mini')||e.target.closest('.icon-small')) return; openFullscreenReader(card.dataset.noteId); }));
-  }
+        if (completedCount === TOTAL_MONTHS) {
+          return (
+            `🏆🎉 <b>អបអរសាទរ! អ្នកបានសម្រេចគោលដៅសន្សំ ១០០% ហើយ!</b> 🎉🏆\n\n` +
+            `💰 <b>អ្នកបានសន្សំប្រាក់ចំនួន ៥០០ ដុល្លារ ក្នុងខែនេះ (ខែទី ${khMonth})</b>\n` +
+            `✨ <b>សរុបប្រាក់សន្សំបានទាំងអស់៖</b> ${savedTotal} / $10,500 (${percent}%)\n\n` +
+            `🌟 <b>សារជូនពរពិសេស៖</b>\n` +
+            `សូមអបអរសាទរចំពោះវិន័យ និងការតស៊ូព្យាយាមដ៏អស្ចារ្យរបស់អ្នក! ${selectedBlessing} សូមឱ្យទ្រព្យសម្បត្តិទាំងនេះនាំមកនូវភាពរុងរឿង សុភមង្គល និងជោគជ័យកាន់តែធំធេងតទៅមុខទៀត! 🙏✨`
+          );
+        }
 
-  async function togglePin(id) { showLoading('កំពុងភ្ជាប់...'); await new Promise(r=>setTimeout(r,100)); const n=notes.find(n=>n.id===id); if(n) n.pinned=!n.pinned; saveData(); hideLoading(); }
-  async function deleteNote(id) { showLoading('កំពុងលុប...'); await new Promise(r=>setTimeout(r,100)); notes=notes.filter(n=>n.id!==id); saveData(); if(document.getElementById('fullReader').style.display==='flex') closeReader(); hideLoading(); showToast('បានលុប'); }
+        return (
+          `💰✨ <b>អ្នកបានសន្សំប្រាក់ចំនួន ៥០០ ដុល្លារ ក្នុងខែនេះ</b> ✨💰\n\n` +
+          `📅 <b>ប្រចាំ៖</b> ខែទី ${khMonth} នៃផែនការ ២១ ខែ\n` +
+          `📊 <b>វឌ្ឍនភាពសរុប៖</b> ${savedTotal} / $10,500 (${percent}%)\n` +
+          `✅ <b>សន្សំរួចរាល់៖</b> ${khCompleted} ខែ | <b>នៅសល់៖</b> ${khRemaining} ខែ\n\n` +
+          `🌸 <b>សារជូនពរ៖</b>\n` +
+          `សូមអបអរសាទរចំពោះការសន្សំប្រាក់ដ៏ល្អប្រពៃក្នុងខែនេះ! ${selectedBlessing} សូមបន្តភាពជោគជ័យនេះសម្រាប់ខែបន្ទាប់ៗទៀត! 🙏💖`
+        );
+      }
 
-  async function addNewNote(title,content,imageDataUrl,stickerColor) { 
-    if(!title.trim()&&!content.trim()&&!imageDataUrl) { showToast("សូមបញ្ចូលចំណងជើង ឬខ្លឹមសារ", true); return false; } 
-    const now=Date.now(); 
-    const newNote={ 
-      id:genId(), 
-      title:title.trim()||"កំណត់ហេតុ", 
-      content:content.trim()||" ", 
-      pinned:false, 
-      stickerColor:stickerColor||STICKER_COLORS[0], 
-      createdAt:now, 
-      imageDataUrl:imageDataUrl||null 
-    }; 
-    notes.unshift(newNote); 
-    saveData(); 
-    
-    // Send to Telegram
-    const dateStr = new Date(now).toLocaleString('km-KH', { dateStyle: 'full', timeStyle: 'short' });
-    await sendToTelegram(newNote.title, newNote.content, newNote.imageDataUrl, 'new', dateStr);
-    return true; 
-  }
-  
-  async function updateNote(id,newTitle,newContent,newImageDataUrl,newStickerColor) { 
-    const idx=notes.findIndex(n=>n.id===id); 
-    if(idx!==-1) { 
-      if(!newTitle.trim()&&!newContent.trim()&&!newImageDataUrl) { showToast("កំណត់ហេតុមិនអាចទទេ", true); return false; } 
-      const oldNote = {...notes[idx]};
-      notes[idx].title=newTitle.trim()||"គ្មានចំណងជើង"; 
-      notes[idx].content=newContent.trim()||"(ទទេ)"; 
-      if(newStickerColor) notes[idx].stickerColor=newStickerColor; 
-      notes[idx].imageDataUrl=newImageDataUrl||null; 
-      saveData(); 
-      
-      // Send update to Telegram
-      const dateStr = new Date(notes[idx].createdAt).toLocaleString('km-KH', { dateStyle: 'full', timeStyle: 'short' });
-      await sendToTelegram(notes[idx].title, notes[idx].content, notes[idx].imageDataUrl, 'edit', dateStr);
-      return true; 
-    } 
-    return false; 
-  }
+      /**
+       * Send notification message to Telegram Bot recipients
+       */
+      async function sendToTelegram(monthNumber, completedCount) {
+        const text = buildTelegramMessage(monthNumber, completedCount);
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
 
-  const popup=document.getElementById('fullscreenPopup'), popupTitle=document.getElementById('popupTitle'), titleInput=document.getElementById('popupTitleInput'), bodyInput=document.getElementById('popupBodyInput'), saveBtn=document.getElementById('popupSaveBtn'), cancelBtn=document.getElementById('popupCancelBtn'), closeX=document.getElementById('popupCloseX'), uploadBtn=document.getElementById('uploadImageBtn'), imageFileInput=document.getElementById('imageFileInput'), imagePreviewContainer=document.getElementById('imagePreviewContainer');
-  function updateImagePreview(dataUrl) { currentImageDataUrl=dataUrl; imagePreviewContainer.innerHTML=''; if(dataUrl) { const div=document.createElement('div'); div.className='image-preview-container'; div.innerHTML=`<img src="${dataUrl}" class="current-image-preview" style="max-width:100%; max-height:120px; border-radius:16px;"><button type="button" class="remove-img-btn" id="removeCurrentImage"><i class="bi bi-x-circle"></i> លុបរូប</button>`; imagePreviewContainer.appendChild(div); document.getElementById('removeCurrentImage')?.addEventListener('click',()=>{ currentImageDataUrl=null; updateImagePreview(null); }); } else { imagePreviewContainer.innerHTML=''; } }
-  function openCreatePopup() { editingId=null; popupTitle.innerText='✨ កំណត់ហេតុថ្មី'; titleInput.value=''; bodyInput.value=''; currentImageDataUrl=null; updateImagePreview(null); selectedStickerColor=document.body.classList.contains('dark')?DARK_STICKER_COLORS[0]:STICKER_COLORS[0]; renderColorPalette(); popup.style.display='flex'; }
-  async function openEditPopup(id) { const note=notes.find(n=>n.id===id); if(!note) return; editingId=id; popupTitle.innerText='✏️ កែសម្រួល'; titleInput.value=note.title; bodyInput.value=note.content; currentImageDataUrl=note.imageDataUrl||null; updateImagePreview(currentImageDataUrl); selectedStickerColor=note.stickerColor||STICKER_COLORS[0]; renderColorPalette(); popup.style.display='flex'; }
-  function closePopup() { popup.style.display='none'; editingId=null; currentImageDataUrl=null; }
-  async function handleSave() { showLoading(editingId?'កំពុងកែសម្រួល & រក្សាទុក...':'កំពុងរក្សាទុក...'); let finalImg=currentImageDataUrl; if(finalImg && finalImg.startsWith('data:image') && finalImg.length>800000) { finalImg=await compressImage(finalImg, 800, 0.7); } let success=false; if(editingId) success=await updateNote(editingId, titleInput.value, bodyInput.value, finalImg, selectedStickerColor); else success=await addNewNote(titleInput.value, bodyInput.value, finalImg, selectedStickerColor); hideLoading(); if(success) closePopup(); else showToast('ប្រតិបត្តិការបរាជ័យ', true); }
-  uploadBtn.addEventListener('click',()=>imageFileInput.click()); imageFileInput.addEventListener('change', async (e)=>{ const file=e.target.files[0]; if(file && file.type.startsWith('image/')) { showLoading('កំពុងដំណើរការរូបភាព...'); const reader=new FileReader(); reader.onload=async (ev)=>{ let compressed=await compressImage(ev.target.result, 800, 0.7); currentImageDataUrl=compressed; updateImagePreview(currentImageDataUrl); hideLoading(); }; reader.readAsDataURL(file); } else if(file){ showToast('សូមជ្រើសរូបភាព', true); } });
-  saveBtn.addEventListener('click',handleSave); cancelBtn.addEventListener('click',closePopup); closeX.addEventListener('click',closePopup); popup.addEventListener('click',(e)=>{if(e.target===popup) closePopup();});
-  document.getElementById('newNoteFullscreenBtn').addEventListener('click',openCreatePopup);
+        try {
+          const requests = TELEGRAM_RECIPIENTS.map((chatId) =>
+            fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                chat_id: chatId,
+                text: text,
+                parse_mode: 'HTML'
+              })
+            }).then((res) => res.json())
+          );
 
-  const reader=document.getElementById('fullReader'), readerTitle=document.getElementById('readerTitle'), readerContent=document.getElementById('readerContent'), readerDate=document.getElementById('readerDate'), readerImageArea=document.getElementById('readerImageArea'), closeReaderX=document.getElementById('closeReaderX'), deleteReaderBtn=document.getElementById('deleteFromReaderBtn'); let currentReaderId=null;
-  function openFullscreenReader(id) { const note=notes.find(n=>n.id===id); if(!note) return; currentReaderId=id; readerTitle.innerText=note.title; readerContent.innerText=note.content; readerDate.innerHTML=`<i class="bi bi-calendar"></i> ${new Date(note.createdAt).toLocaleString('km-KH',{dateStyle:'full',timeStyle:'short'})} ${note.pinned?'📌':''}`; readerImageArea.innerHTML=''; if(note.imageDataUrl) readerImageArea.innerHTML=`<img src="${note.imageDataUrl}" alt="attachment" style="max-width:100%; border-radius:20px;">`; else readerImageArea.innerHTML='<div class="text-muted small">គ្មានរូបភាព</div>'; reader.style.display='flex'; }
-  function closeReader() { reader.style.display='none'; currentReaderId=null; }
-  closeReaderX.addEventListener('click',closeReader); deleteReaderBtn.addEventListener('click',()=>{ if(currentReaderId) showConfirm("លុបកំណត់ហេតុនេះ?",()=>deleteNote(currentReaderId),null); }); reader.addEventListener('click',(e)=>{if(e.target===reader)closeReader();});
+          const results = await Promise.allSettled(requests);
+          const anySuccess = results.some(
+            (r) => r.status === 'fulfilled' && r.value && r.value.ok
+          );
 
-  function renderColorPalette() { const isDark=document.body.classList.contains('dark'); const colors=isDark?DARK_STICKER_COLORS:STICKER_COLORS; const palette=document.getElementById('colorPalette'); if(!palette) return; palette.innerHTML=''; colors.forEach(color=>{ const opt=document.createElement('div'); opt.className='color-option'; if(selectedStickerColor===color) opt.classList.add('selected'); opt.style.backgroundColor=color; opt.addEventListener('click',()=>{ document.querySelectorAll('.color-option').forEach(o=>o.classList.remove('selected')); opt.classList.add('selected'); selectedStickerColor=color; }); palette.appendChild(opt); }); }
-  function initTheme() { const saved=localStorage.getItem(THEME_KEY); if(saved==='dark'){ document.body.classList.add('dark'); document.getElementById('themeToggleBtn').innerHTML='<i class="bi bi-sun"></i>'; } else { document.body.classList.remove('dark'); document.getElementById('themeToggleBtn').innerHTML='<i class="bi bi-moon-stars"></i>'; } renderColorPalette(); renderGrid(); }
-  function toggleTheme() { const isDark=document.body.classList.toggle('dark'); document.getElementById('themeToggleBtn').innerHTML=isDark?'<i class="bi bi-sun"></i>':'<i class="bi bi-moon-stars"></i>'; localStorage.setItem(THEME_KEY,isDark?'dark':'light'); renderColorPalette(); renderGrid(); }
-  document.getElementById('themeToggleBtn').addEventListener('click',toggleTheme);
-  document.getElementById('searchInput').addEventListener('input',(e)=>{ currentSearchQuery=e.target.value; renderGrid(); });
-  
-  function showConfirm(msg,onYes,onNo){ const modal=document.getElementById('customConfirm'); document.getElementById('confirmMessage').innerText=msg; modal.style.display='flex'; const yes=document.getElementById('confirmYesBtn'), no=document.getElementById('confirmNoBtn'); const handleYes=()=>{ modal.style.display='none'; yes.removeEventListener('click',handleYes); no.removeEventListener('click',handleNo); if(onYes) onYes(); }; const handleNo=()=>{ modal.style.display='none'; yes.removeEventListener('click',handleYes); no.removeEventListener('click',handleNo); if(onNo) onNo(); }; yes.addEventListener('click',handleYes); no.addEventListener('click',handleNo); }
+          if (anySuccess) {
+            showToast(`✅ បានផ្ញើសារជូនពរខែទី ${toKhmerNum(monthNumber)} ទៅ Telegram រួចរាល់!`);
+          } else {
+            showToast(`⚠️ បានរក្សាទុកខែទី ${toKhmerNum(monthNumber)} (សូមចុច Start លើ Bot ជាមុន)`);
+          }
+        } catch (error) {
+          console.error('Telegram API Error:', error);
+          showToast(`⚠️ មិនអាចភ្ជាប់ទៅ Telegram បានទេ`);
+        }
+      }
 
-  document.getElementById('logoArea').addEventListener('dblclick', () => { showConfirm("ស្ដារកំណត់ហេតុដើមវិញ?", () => { loadData(); }, null); });
+      /**
+       * Toggle a specific month (0-based index)
+       */
+      function toggleMonth(index) {
+        completedMonths[index] = !completedMonths[index];
+        saveState();
+        renderAll(index);
 
-  // Initialize and connect to Telegram
-  loadData(); 
-  initTheme();
-  setTimeout(async () => {
-    await getTelegramChatId();
-    
-  }, );
-</script>
+        const isNowCompleted = completedMonths[index];
+        const monthNumber = index + 1;
+        const khMonth = toKhmerNum(monthNumber);
+
+        if (isNowCompleted) {
+          const count = completedMonths.filter(Boolean).length;
+          if (count === TOTAL_MONTHS) {
+            showToast('🎉 អបអរសាទរ! កំពុងផ្ញើសារជូនពរ ១០០% ទៅ Telegram...');
+          } else {
+            showToast(`ខែទី ${khMonth} រួចរាល់ • កំពុងផ្ញើសារទៅ Telegram...`);
+          }
+          // Automatically send rich Khmer blessing message to Telegram
+          sendToTelegram(monthNumber, count);
+        } else {
+          showToast(`ដកធីកខែទី ${khMonth} • -$500`);
+        }
+      }
+
+      /**
+       * Render 21 Small Compact $500 Tick Buttons in Khmer
+       */
+      function renderMonthCards(justToggledIndex = -1) {
+        monthsGrid.innerHTML = '';
+
+        completedMonths.forEach((isDone, idx) => {
+          const monthNum = idx + 1;
+          const khMonth = toKhmerNum(monthNum);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+          btn.setAttribute('aria-label', `ខែទី ${khMonth} - $500 - ${isDone ? 'រួចរាល់' : 'មិនទាន់ធីក'}`);
+
+          const sweepClass = idx === justToggledIndex && isDone ? 'completed' : '';
+
+          if (isDone) {
+            btn.className = `month-card ${sweepClass} group flex flex-col justify-between p-2 rounded-xl gold-gradient-bg text-[#091e3a] border border-amber-200/90 shadow-[0_6px_16px_-4px_rgba(234,179,8,0.55)] text-left cursor-pointer`;
+            btn.innerHTML = `
+              <div class="flex items-center justify-between w-full">
+                <span class="text-[10px] font-bold tracking-tight text-[#091e3a]/85">
+                  ខែទី ${khMonth}
+                </span>
+                <span class="w-4 h-4 rounded-full bg-[#091e3a] text-amber-300 flex items-center justify-center shadow-xs">
+                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between w-full">
+                <span class="text-sm font-extrabold text-[#091e3a] tracking-tight">$500</span>
+                <span class="text-[9px] font-bold text-[#091e3a]/80">រួចរាល់</span>
+              </div>
+            `;
+          } else {
+            btn.className = `month-card month-card-inactive group flex flex-col justify-between p-2 rounded-xl text-left cursor-pointer`;
+            btn.innerHTML = `
+              <div class="flex items-center justify-between w-full">
+                <span class="text-[10px] font-medium tracking-tight text-sky-200/80 group-hover:text-white transition-colors">
+                  ខែទី ${khMonth}
+                </span>
+                <span class="w-4 h-4 rounded-full border border-sky-300/35 bg-[#061329]/60 group-hover:border-amber-300/75 flex items-center justify-center transition-colors">
+                  <span class="w-1 h-1 rounded-full bg-transparent group-hover:bg-amber-300/80 transition-colors"></span>
+                </span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between w-full">
+                <span class="text-sm font-bold text-white group-hover:text-amber-200 transition-colors tracking-tight">$500</span>
+                <span class="text-[9px] font-medium text-sky-200/70 group-hover:text-amber-200/90 transition-colors">ធីក</span>
+              </div>
+            `;
+          }
+
+          btn.addEventListener('click', () => toggleMonth(idx));
+          monthsGrid.appendChild(btn);
+        });
+      }
+
+      /**
+       * Update Gold Progress Bar, Donut Chart & Summary Metrics
+       */
+      function updateMetrics() {
+        const completedCount = completedMonths.filter(Boolean).length;
+        const remainingCount = TOTAL_MONTHS - completedCount;
+        const savedAmount = completedCount * AMOUNT_PER_MONTH;
+        const remainingAmount = TOTAL_GOAL - savedAmount;
+        const rawPercentage = (completedCount / TOTAL_MONTHS) * 100;
+        const displayPercentage = Math.round(rawPercentage);
+
+        // Update Financial Text
+        savedAmountDisplay.textContent = formatCurrency(savedAmount);
+        remainingAmountDisplay.textContent = formatCurrency(remainingAmount);
+        monthsLeftDisplay.textContent = `${toKhmerNum(remainingCount)} ខែ`;
+        percentageDisplay.textContent = `${toKhmerNum(displayPercentage)}%`;
+
+        // Update Gold Linear Progress Bar
+        goldProgressBar.style.width = `${rawPercentage}%`;
+
+        // Update SVG Donut Chart
+        const offset = DONUT_CIRCUMFERENCE - (completedCount / TOTAL_MONTHS) * DONUT_CIRCUMFERENCE;
+        donutProgressCircle.style.strokeDasharray = `${DONUT_CIRCUMFERENCE}`;
+        donutProgressCircle.style.strokeDashoffset = `${offset}`;
+
+        completedMonthsCount.textContent = toKhmerNum(completedCount);
+        legendCompleted.textContent = `${toKhmerNum(completedCount)} ខែ`;
+        legendRemaining.textContent = `${toKhmerNum(remainingCount)} ខែ`;
+
+        // Status Badge & Celebration Banner
+        if (completedCount === 0) {
+          statusBadge.textContent = 'ចាប់ផ្តើមសន្សំ';
+          statusBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-950/70 text-sky-100 border border-sky-300/20';
+          celebrationBanner.classList.add('hidden');
+          celebrationBanner.classList.remove('inline-flex');
+        } else if (completedCount === TOTAL_MONTHS) {
+          statusBadge.textContent = 'សម្រេច ១០០%';
+          statusBadge.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full gold-gradient-bg text-[#091e3a] shadow-[0_0_16px_rgba(253,230,138,0.55)]';
+          celebrationBanner.classList.remove('hidden');
+          celebrationBanner.classList.add('inline-flex');
+        } else {
+          statusBadge.textContent = `បាន ${toKhmerNum(completedCount)} / ២១ ខែ`;
+          statusBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300/20 to-amber-500/20 text-amber-200 border border-amber-300/40';
+          celebrationBanner.classList.add('hidden');
+          celebrationBanner.classList.remove('inline-flex');
+        }
+      }
+
+      function renderAll(justToggledIndex = -1) {
+        renderMonthCards(justToggledIndex);
+        updateMetrics();
+      }
+
+      // Event Listeners
+      openResetModalBtn.addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+
+      function closeResetModal() {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      }
+
+      cancelResetBtn.addEventListener('click', closeResetModal);
+
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) {
+          closeResetModal();
+        }
+      });
+
+      confirmResetBtn.addEventListener('click', () => {
+        completedMonths = Array(TOTAL_MONTHS).fill(false);
+        saveState();
+        renderAll(-1);
+        closeResetModal();
+        showToast('បានកំណត់ការសន្សំឡើងវិញទៅ $0');
+      });
+
+      // Initialize App
+      renderAll(-1);
+    })();
+  </script>
 </body>
 </html>
